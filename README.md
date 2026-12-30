@@ -15,7 +15,7 @@ No fim da página, **Sou o organizador** pede a senha. Para trocar a senha, rode
 
 ## Inscrições
 
-Na aba **Participar**, cada pessoa põe o nome e 3 personagens. A inscrição fica ligada ao aparelho dela: ninguém mais consegue mudar, só o organizador. As inscrições fecham quando o campeonato começa e podem ser abertas ou fechadas na tela do organizador. Na aba **Regras**, o organizador edita o texto.
+Na aba **Participar**, cada pessoa põe o nome e os personagens. O organizador escolhe, antes de começar, se o campeonato é com 3 personagens por jogador ou com 1. A inscrição fica ligada ao aparelho dela: ninguém mais consegue mudar, só o organizador. As inscrições fecham quando o campeonato começa e podem ser abertas ou fechadas na tela do organizador. Na aba **Regras**, o organizador edita o texto.
 
 ## Mexer no código
 

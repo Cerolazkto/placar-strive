@@ -81,7 +81,7 @@ input[type=range]{display:block;width:100%;height:44px;accent-color:var(--r)}
 .sl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
 .sl button{border:0;padding:0;font-size:14px;font-weight:500;line-height:1.25;text-align:left;display:block;align-self:start}
 .sl button:disabled{opacity:1}.sl .ic{margin-bottom:6px;outline:2px solid transparent}
-.sl .no .ic{outline:2px dashed #ffffff80;outline-offset:-2px;background:none}
+.sl.um{grid-template-columns:minmax(0,132px)}.sl .no .ic{outline:2px dashed #ffffff80;outline-offset:-2px;background:none}
 .sl button:hover:enabled .ic{outline:3px solid #fff}
 #go{background:var(--r);border-color:var(--r);font-size:20px;min-height:56px;padding-inline:32px}
 .opt{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:end;margin-top:28px}.opt select{width:auto}
@@ -183,7 +183,7 @@ textarea{display:block;width:100%;min-height:50vh;font:500 16px/1.5 Barlow,syste
 <div id="tC">
 <section id="setup" hidden><div class="in"><h2 id="q">Quem vai jogar?</h2><p id="how">Cada jogador entra com 3 personagens diferentes, um para cada game da melhor de 3.</p>
 <div id="cards"></div>
-<div class="opt" id="opt1"><button id="more">Adicionar jogador</button><label>Turnos<select id="turn"><option value="2">Ida e volta</option><option value="1">Só ida</option></select></label><button id="abre"></button><p id="cnt"></p></div>
+<div class="opt" id="opt1"><button id="more">Adicionar jogador</button><label>Turnos<select id="turn"><option value="2">Ida e volta</option><option value="1">Só ida</option></select></label><label>Personagens<select id="per"><option value="3">3 por jogador</option><option value="1">1 por jogador</option></select></label><button id="abre"></button><p id="cnt"></p></div>
 <p class="note" id="abm"></p><p id="cta" style="margin-top:18px"><a href="#ver-participar">Entrar no campeonato</a></p>
 <p class="note" id="warn" hidden>Já existe um campeonato em andamento. Ao começar outro, ele sai da tela e os placares dele não voltam.</p>
 <p id="why" role="alert"></p>
@@ -196,7 +196,7 @@ textarea{display:block;width:100%;min-height:50vh;font:500 16px/1.5 Barlow,syste
 <section id="bar"><div class="in"><div><h2 id="lab"></h2><p id="sub"></p><p id="log"></p></div><div class="ctl" style="margin:0;flex-wrap:wrap"><button id="undo">Desfazer último game</button><button id="next">Ir para a partida atual</button><button id="verw" hidden>Ver tela de vitória</button><button id="fecha">Encerrar campeonato</button></div></div></section>
 <section id="cls"><div class="in"><h2>Classificação</h2>
 <table><thead><tr><th>Pos.</th><th>Jogador</th><th>V</th><th>D</th><th>Saldo</th></tr></thead><tbody id="tb"></tbody></table>
-<p class="note">Cada partida é melhor de 3 e vale 1 vitória. Quem já usou um personagem não repete na mesma partida. Desempate: saldo de games, confronto direto e partida extra. Os dois primeiros fazem a final em melhor de 5, e nela pode repetir personagem.</p></div></section>
+<p class="note" id="nota">Cada partida é melhor de 3 e vale 1 vitória. Quem já usou um personagem não repete na mesma partida. Desempate: saldo de games, confronto direto e partida extra. Os dois primeiros fazem a final em melhor de 5, e nela pode repetir personagem.</p></div></section>
 <section><div class="in"><h2>Partidas</h2><p>Ordem sorteada. Toque numa partida para abrir o placar dela lá em cima.</p>
 <div class="cols"><div><h3 id="h1">Ida</h3><div id="ida"></div></div><div><h3 id="h2">Volta</h3><div id="volta"></div></div><div id="fin"><h3>Final</h3></div></div>
 <button id="novo" style="margin-top:28px">Novo campeonato</button></div></section>
@@ -293,10 +293,13 @@ function draw_(ids,turns){const p=mix(ids.slice()),one=[];for(let i=0;i<p.length
 
 /* ---- inscrição ---- */
 const DEF=()=>oldP().map((p,k)=>({id:p.id,k,n:p.n,c:[p.c[0],'','']}));
-const saved=()=>Object.entries(X.entry).filter(([i])=>i!=='opt'&&i!=='regras').map(([id,e])=>({id,k:+e.k||0,n:txt(e.n,'',16),c:[0,1,2].map(i=>txt(arr(e.c)[i],'',24))})).sort((a,b)=>a.k-b.k||(a.id<b.id?-1:1));
+const saved=()=>Object.entries(X.entry).filter(([i])=>i!=='opt'&&i!=='regras').map(([id,e])=>({id,k:+e.k||0,n:txt(e.n,'',16),c:[0,1,2].map(i=>txt(arr(e.c)[i],'',24).replace(/^-+$/,''))})).sort((a,b)=>a.k-b.k||(a.id<b.id?-1:1));
 const roster=()=>{const s=saved();return s.length?s:DEF()};
-const vazio=e=>!e.n&&e.c.every(c=>!c),aberta=()=>typeof X.entry.opt?.aberta==='boolean'?X.entry.opt.aberta:!X.camp.atual;
+const per=()=>X.entry.opt?.per===1?1:3,usa=e=>e.c.slice(0,per());
+const vazio=e=>!e.n&&usa(e).every(c=>!c),aberta=()=>typeof X.entry.opt?.aberta==='boolean'?X.entry.opt.aberta:!X.camp.atual;
 const turns=()=>X.entry.opt?.turns===1?1:2;
+// na vaga k entra o personagem n; as vagas que não valem no torneio de 1 personagem ficam guardadas, sem repetir
+const poe=(e,k,n)=>{e.c=e.c.map((c,i)=>i!==k&&slug(c)===slug(n)&&c?'':c);e.c[k]=n};
 function change(f){const s=saved().length>0,a=roster(),b=f(a.map(e=>({...e,c:[...e.c]})));
  for(const e of a)if(!b.some(x=>x.id===e.id)&&s)save(e.id,null,'entry');
  for(const e of b){const o=a.find(x=>x.id===e.id);if(!s||!o||JSON.stringify(o)!==JSON.stringify(e))save(e.id,{n:e.n,c:e.c,k:e.k},'entry')}
@@ -311,78 +314,82 @@ function card(id){const r=el('div','cd'),nm=el('div','nm'),l=el('label','','Nome
  i.onchange=()=>id==='eu'?mexe(()=>{EU.n=i.value.trim()}):change(a=>{a.find(e=>e.id===id).n=i.value.trim();return a});
  x.onclick=()=>change(a=>a.filter(e=>e.id!==id));
  const b=[0,1,2].map(k=>{const b=el('button');b.append(el('span','ic'),el('span'));b.onclick=()=>open_(id,k);s.append(b);return b});
- r.append(nm,s);return{r,i,x,b}}
+ r.append(nm,s);return{r,i,x,b,s}}
+const umSo=c=>{const u=per()===1;c.s.classList.toggle('um',u);c.b[1].hidden=c.b[2].hidden=u};
 function drawSetup(edit){
- const R=roster().filter(e=>edit||e.n),n=R.length,seen=new Set;$('q').textContent=edit?'Quem vai jogar?':aberta()?'Inscrições abertas':'O campeonato já vai começar';$('how').textContent=edit?'Cada jogador entra com 3 personagens diferentes, um para cada game da melhor de 3.':'Deixe esta página aberta: o placar aparece sozinho quando o organizador começar.';$('opt1').hidden=!edit;
+ const R=roster().filter(e=>edit||e.n),n=R.length,seen=new Set;$('q').textContent=edit?'Quem vai jogar?':aberta()?'Inscrições abertas':'O campeonato já vai começar';$('how').textContent=edit?per()===1?'Cada jogador entra com 1 personagem e joga o campeonato todo com ele.':'Cada jogador entra com 3 personagens diferentes, um para cada game da melhor de 3.':'Deixe esta página aberta: o placar aparece sozinho quando o organizador começar.';$('opt1').hidden=!edit;
  const c_=R.filter(e=>!vazio(e)).length;for(const e of R){seen.add(e.id);const c=cards[e.id]??=card(e.id);if(document.activeElement!==c.i)c.i.value=e.n;
   c.i.disabled=!edit;c.x.hidden=!edit;c.x.ariaLabel='Tirar '+(e.n||'jogador');
-  c.b.forEach((b,k)=>{icon(b.children[0],e.c[k]);b.children[1].textContent=e.c[k]||(edit?'Escolher':'');b.className=e.c[k]?'':'no';b.disabled=!edit;b.ariaLabel=`${k+1}º personagem de ${e.n||'jogador'}: ${e.c[k]||'escolher'}`})}
+  umSo(c);c.b.forEach((b,k)=>{icon(b.children[0],e.c[k]);b.children[1].textContent=e.c[k]||(edit?'Escolher':'');b.className=e.c[k]?'':'no';b.disabled=!edit;b.ariaLabel=`${k+1}º personagem de ${e.n||'jogador'}: ${e.c[k]||'escolher'}`})}
  for(const id in cards)if(!seen.has(id)){cards[id].r.remove();delete cards[id]}
  R.forEach((e,i)=>{const r=cards[e.id].r;if($('cards').children[i]!==r)$('cards').insertBefore(r,$('cards').children[i]||null)});
- const t=turns();if(document.activeElement!==$('turn'))$('turn').value=t;$('turn').disabled=!edit;
+ const t=turns();if(document.activeElement!==$('turn'))$('turn').value=t;$('turn').disabled=!edit;if(document.activeElement!==$('per'))$('per').value=per();$('per').disabled=!edit;
  $('cnt').textContent=`${c_} ${c_===1?'jogador':'jogadores'}, ${c_*(c_-1)/2*t} partidas e a final`;$('abre').textContent=aberta()?'Fechar inscrições':'Abrir inscrições';$('abm').hidden=!edit;$('abm').textContent=aberta()?'As inscrições pelo site estão abertas: quem entrar em Participar aparece aqui sozinho. Elas fecham quando você começar.':'As inscrições pelo site estão fechadas. Só você mexe na lista.';$('cta').hidden=edit||!aberta();
  $('more').hidden=!edit||c_>=16;$('go').hidden=!edit;$('back').hidden=!G;$('warn').hidden=!G}
-function open_(id,k){slot={id,k};const de=()=>id==='eu'?EU:roster().find(x=>x.id===id),e=de();if(!e)return $('dlg').close();$('dt').textContent=`${k+1}º personagem${e.n?' de '+e.n:''}`;
+function open_(id,k){slot={id,k};const de=()=>id==='eu'?EU:roster().find(x=>x.id===id),e=de();if(!e)return $('dlg').close();$('dt').textContent=`${per()===1?'Personagem':k+1+'º personagem'}${e.n?' de '+e.n:''}`;
  $('gr').replaceChildren(...Object.keys(C).map(n=>{const b=el('button');b.append(mkIcon(n),el('span','',n));const at=e.c.findIndex(c=>slug(c)===slug(n)&&c);
-  b.disabled=at>=0&&at!==k;if(at===k)b.className='me';b.onclick=()=>{if(id==='eu')mexe(()=>{EU.c[k]=n});else change(a=>{const e=a.find(x=>x.id===id);if(e)e.c[k]=n;return a});
-   const nx=(de()?.c||[]).findIndex(c=>!c);if(nx>=0)open_(id,nx);else $('dlg').close()};return b}));
+  b.disabled=at>=0&&at!==k&&at<per();if(at===k)b.className='me';b.onclick=()=>{if(id==='eu')mexe(()=>poe(EU,k,n));else change(a=>{const e=a.find(x=>x.id===id);if(e)poe(e,k,n);return a});
+   const nx=(de()?.c||[]).slice(0,per()).findIndex(c=>!c);if(nx>=0)open_(id,nx);else $('dlg').close()};return b}));
  if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
 $('dx').onclick=()=>$('dlg').close();
 $('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 $('more').onclick=()=>{const id='j'+uid();change(a=>[...a,{id,n:'',c:['','',''],k:Math.max(-1,...a.map(e=>e.k))+1}]);cards[id].i.focus()};
 $('turn').onchange=()=>save('opt',{...X.entry.opt,turns:+$('turn').value},'entry');
+$('per').onchange=()=>save('opt',{...X.entry.opt,per:+$('per').value},'entry');
 $('abre').onclick=()=>save('opt',{...X.entry.opt,aberta:!aberta()},'entry');
 $('go').onclick=()=>{const R=roster().filter(e=>!vazio(e)),names=R.map(e=>e.n.toLowerCase());
- const no=R.find(e=>!e.n),dup=R.find((e,i)=>names.indexOf(e.n.toLowerCase())!==i),few=R.filter(e=>e.c.some(c=>!c));
- const w=R.length<2?'Precisa de pelo menos 2 jogadores.':no?'Falta o nome de um jogador.':dup?`Tem dois jogadores com o nome ${dup.n}.`:few.length?`Faltam personagens para ${few.map(e=>e.n).join(', ')}. Cada um precisa de 3.`:'';
+ const no=R.find(e=>!e.n),dup=R.find((e,i)=>names.indexOf(e.n.toLowerCase())!==i),few=R.filter(e=>usa(e).some(c=>!c));
+ const w=R.length<2?'Precisa de pelo menos 2 jogadores.':no?'Falta o nome de um jogador.':dup?`Tem dois jogadores com o nome ${dup.n}.`:few.length?`Faltam personagens para ${few.map(e=>e.n).join(', ')}. Cada um precisa de ${per()}.`:'';
  $('why').textContent=w;if(w)return;
- sel=null;editing=false;save('opt',{...X.entry.opt,aberta:false},'entry');comeca(R.map(({id,n,c})=>({id,n,c})),turns());scrollTo(0,0)};
+ sel=null;editing=false;save('opt',{...X.entry.opt,aberta:false},'entry');comeca(R.map(e=>({id:e.id,n:e.n,c:usa(e)})),turns());scrollTo(0,0)};
 function comeca(players,turns){save('atual',{id:'c'+uid(),turns,players,sched:draw_(players.map(p=>p.id),turns).map(m=>m.join(' '))},'camp')}
 $('back').onclick=()=>{editing=false;$('why').textContent='';draw()};
 $('novo').onclick=()=>{editing=true;$('why').textContent='';draw();scrollTo(0,0)};
 
 /* ---- participar e regras ---- */
-const REGRAS=`# Formato
+const REGRAS=()=>`# Formato
 Todos jogam contra todos, em ida e volta. A ordem das partidas é sorteada quando o campeonato começa.
 # Personagens
-Cada jogador se inscreve com 3 personagens diferentes. Depois que o campeonato começa, não dá para trocar.
-Cada partida é melhor de 3, e em cada game você usa um dos seus 3 personagens, sem repetir na mesma partida.
+${per()===1?`Cada jogador se inscreve com 1 personagem e joga o campeonato todo com ele. Depois que o campeonato começa, não dá para trocar.
+Cada partida é melhor de 3.`:`Cada jogador se inscreve com 3 personagens diferentes. Depois que o campeonato começa, não dá para trocar.
+Cada partida é melhor de 3, e em cada game você usa um dos seus 3 personagens, sem repetir na mesma partida.`}
 Dois jogadores podem ter o mesmo personagem.
 # Pontos e desempate
 Cada partida vale 1 vitória. Se empatar na classificação, vale o saldo de games, depois o confronto direto e, por último, uma partida extra.
 # Final
-Os dois primeiros da classificação fazem a final em melhor de 5. Só nela pode repetir personagem.`;
+Os dois primeiros da classificação fazem a final em melhor de 5.${per()===1?'':' Só nela pode repetir personagem.'}`;
 let EU={n:'',c:['','','']},meu='',mudei=false,mandando=false;
 try{const e=JSON.parse(localStorage.getItem('placar-rascunho'));if(e)EU={n:txt(e.n,'',16),c:[0,1,2].map(i=>txt(arr(e.c)[i],'',24))}}catch{}
 const inscrito=()=>saved().find(e=>e.id===meu);
 function mexe(f){f();mudei=true;$('pm').textContent='';try{localStorage.setItem('placar-rascunho',JSON.stringify(EU))}catch{}draw()}
 const eu=card('eu');eu.i.oninput=()=>{const v=eu.i.value.trim();if(v!==EU.n)mexe(()=>{EU.n=v})};eu.x.remove();$('meu').append(eu.r);
 function drawPart(){
- const on=aberta(),I=inscrito(),L=saved().filter(e=>e.n);
+ const on=aberta(),I=inscrito(),um=per()===1,falta=I&&usa(I).some(c=>!c),L=saved().filter(e=>e.n);
  if(I&&!mudei)EU={n:I.n,c:[...I.c]};
- $('ph').textContent=I?'Sua inscrição está feita':on?'Entrar no campeonato':'Inscrições fechadas';
- $('pp').textContent=!on?(I?'As inscrições fecharam. Para mudar algo, fale com o organizador.':'Fale com o organizador se você ainda quer entrar.'):I?'Dá para mudar o nome e os personagens até o campeonato começar, neste mesmo aparelho.':'Coloque seu nome e escolha 3 personagens diferentes.';
+ $('ph').textContent=on&&falta?'Falta escolher personagem':I?'Sua inscrição está feita':on?'Entrar no campeonato':'Inscrições fechadas';
+ $('pp').textContent=!on?(I?'As inscrições fecharam. Para mudar algo, fale com o organizador.':'Fale com o organizador se você ainda quer entrar.'):falta?`O torneio agora é com ${per()} personagens. Escolha os que faltam e salve.`:I?um?'Dá para mudar o nome e o personagem até o campeonato começar, neste mesmo aparelho.':'Dá para mudar o nome e os personagens até o campeonato começar, neste mesmo aparelho.':um?'Coloque seu nome e escolha o seu personagem. Você joga o campeonato todo com ele.':'Coloque seu nome e escolha 3 personagens diferentes.';
  $('form').hidden=!on;if(document.activeElement!==eu.i)eu.i.value=EU.n;
- eu.b.forEach((b,k)=>{icon(b.children[0],EU.c[k]);b.children[1].textContent=EU.c[k]||'Escolher';b.className=EU.c[k]?'':'no';b.ariaLabel=`Seu ${k+1}º personagem: ${EU.c[k]||'escolher'}`});
+ umSo(eu);eu.b.forEach((b,k)=>{icon(b.children[0],EU.c[k]);b.children[1].textContent=EU.c[k]||'Escolher';b.className=EU.c[k]?'':'no';b.ariaLabel=`Seu ${k+1}º personagem: ${EU.c[k]||'escolher'}`});
  $('li').closest('label').hidden=!!I;$('env').textContent=mandando?'Enviando…':I?'Salvar mudanças':'Fazer inscrição';$('env').disabled=mandando||!!I&&!mudei;$('des').hidden=!I;$('des').disabled=mandando;
  $('ih').textContent=L.length?`Inscritos (${L.length})`:'Ninguém se inscreveu ainda';
- $('ins').replaceChildren(...L.map(e=>{const l=el('li',e.id===meu?'eu':''),m=el('span','mini');m.append(...e.c.filter(Boolean).map(c=>{const i=mkIcon(c);i.title=c;return i}));l.append(el('span','n',e.n),m);return l}))}
+ $('ins').replaceChildren(...L.map(e=>{const l=el('li',e.id===meu?'eu':''),m=el('span','mini');m.append(...usa(e).filter(Boolean).map(c=>{const i=mkIcon(c);i.title=c;return i}));l.append(el('span','n',e.n),m);return l}))}
 async function manda(f,ok){if(mandando)return;mandando=true;$('pm').textContent='';draw();
  try{await f(await window.placarQuadro);mudei=false;$('pm').textContent=ok}catch(e){$('pm').textContent=e.message}
  mandando=false;draw()}
-$('env').onclick=()=>{const w=!EU.n?'Falta o seu nome.':EU.c.some(c=>!c)?'Faltam personagens. Escolha 3.':!inscrito()&&!$('li').checked?'Leia as regras e marque a caixinha.':'';
- $('pm').textContent=w;if(!w)manda(q=>q.inscrever(EU.n,EU.c),inscrito()?'Mudanças salvas.':'Inscrição feita. Boa sorte!')};
+// o banco sempre guarda 3 vagas; as vazias vão como traços e a leitura ignora
+$('env').onclick=()=>{const w=!EU.n?'Falta o seu nome.':usa(EU).some(c=>!c)?per()===1?'Falta escolher o seu personagem.':'Faltam personagens. Escolha 3.':!inscrito()&&!$('li').checked?'Leia as regras e marque a caixinha.':'';
+ $('pm').textContent=w;if(!w)manda(q=>q.inscrever(EU.n,EU.c.map((c,i)=>c||'-'.repeat(i+1))),inscrito()?'Mudanças salvas.':'Inscrição feita. Boa sorte!')};
 $('des').onclick=()=>{const b=$('des');if(b.dataset.c){delete b.dataset.c;b.textContent='Cancelar minha inscrição';manda(q=>q.desistir(),'Inscrição cancelada.')}
  else{b.dataset.c=1;b.textContent='Toque de novo para cancelar';setTimeout(()=>{delete b.dataset.c;b.textContent='Cancelar minha inscrição'},4000)}};
 let editR=false;
-function drawRegras(edit){const t=txt(X.entry.regras?.t,REGRAS,12000);
+function drawRegras(edit){const t=txt(X.entry.regras?.t,REGRAS(),12000);
  if($('rt').dataset.t!==t){$('rt').dataset.t=t;$('rt').replaceChildren(...t.split('\n').filter(l=>l.trim()).map(l=>l.startsWith('#')?el('h3','',l.replace(/^#+\s*/,'')):el('p','',l)))}
  if(!edit)editR=false;$('rt').hidden=editR;$('rf').hidden=!editR;$('re').hidden=!edit||editR;$('rp').hidden=editR||!aberta()}
 $('re').onclick=()=>{editR=true;$('ra').value=$('rt').dataset.t;draw();$('ra').focus()};
 $('rc').onclick=()=>{editR=false;draw()};
-$('rs').onclick=()=>{editR=false;const t=$('ra').value.trim();save('regras',t?{t}:null,'entry')};
-$('rd').onclick=()=>{$('ra').value=REGRAS};
+$('rs').onclick=()=>{editR=false;const t=$('ra').value.trim();save('regras',t&&t!==REGRAS()?{t}:null,'entry')};
+$('rd').onclick=()=>{$('ra').value=REGRAS()};
 const aba=()=>({'#ver-participar':'tP','#ver-regras':'tR'})[location.hash]||'tC';
 addEventListener('hashchange',()=>{$('pm').textContent='';draw();scrollTo(0,0)});
 
@@ -442,6 +449,7 @@ function drawGame(edit){
  $('log').textContent=G.old||m.fin?'':g.map((x,i)=>`${i+1}. ${P[m.a].c[x.u[m.a]]} x ${P[m.b].c[x.u[m.b]]}: ${P[x.w].n}`).join('  |  ');
  $('undo').hidden=!edit||!g.length;$('novo').hidden=!edit||!champ;$('fecha').hidden=!edit||!!champ;$('verw').hidden=!champ;
  $('next').hidden=m===v.cur;$('next').textContent=v.cur.fin?'Ir para a final':w?'Próxima partida':'Ir para a partida atual';
+ $('nota').textContent=`Cada partida é melhor de 3 e vale 1 vitória. ${G.players.some(p=>p.c.length>1)?'Quem já usou um personagem não repete na mesma partida. ':''}Desempate: saldo de games, confronto direto e partida extra. Os dois primeiros fazem a final em melhor de 5${G.players.some(p=>p.c.length>1)?', e nela pode repetir personagem':''}.`;
  const any=G.M.some(won);
  $('tb').replaceChildren(...v.L.map((t,i)=>{const r=el('tr',i<2&&any?'top':''),a=el('td'),n=el('td'),k=el('span','mini');a.append(el('i','',i+1));k.append(...P[t.id].c.map(mkIcon));n.append(el('span','n',P[t.id].n),k);
   r.append(a,n,el('td','',t.v),el('td','',t.d),el('td','',(t.s>0?'+':t.s<0?'−':'')+Math.abs(t.s)));return r}));
@@ -478,7 +486,7 @@ $('fecha').onclick=()=>{$('nl').replaceChildren(...G.players.map(p=>{const l=el(
 $('nx').onclick=()=>$('enc').close();
 function encerra(denovo){const fora=sairam(),fica=G.players.filter(p=>!fora.includes(p.id)),t=G.turns;$('enc').close();sel=null;editing=false;
  const k0=1+Math.max(0,...saved().map(e=>e.k));for(const i of fora)if(X.entry[i])save(i,null,'entry');
- fica.forEach(({id,n,c},i)=>{const e=X.entry[id];if(!e||e.n!==n||JSON.stringify(e.c)!==JSON.stringify(c))save(id,{n,c,k:e?+e.k||0:k0+i},'entry')});
+ fica.forEach(({id,n,c},i)=>{const e=X.entry[id];const o=e?arr(e.c).slice(c.length).map(x=>c.includes(x)?'':x):[],t=[...c,...o];if(!e||e.n!==n||JSON.stringify(e.c)!==JSON.stringify(t))save(id,{n,c:t,k:e?+e.k||0:k0+i},'entry')});
  if(denovo)comeca(fica.map(({id,n,c})=>({id,n,c})),t);else save('atual',null,'camp');scrollTo(0,0)}
 $('nr').onclick=()=>encerra(true);$('ns').onclick=()=>encerra(false);
 function add(s){const m=shown(view()),w=s==='A'?m.a:m.b;if(won(m))return;sel=m.id;save(m.id,{g:[...games(m),{w,u:{[m.a]:hand(m,m.a).cur,[m.b]:hand(m,m.b).cur}}]})}
