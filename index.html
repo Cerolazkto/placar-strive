@@ -117,6 +117,54 @@ main a{color:inherit}
 #rt{max-width:68ch}#rt h3{font:italic 800 26px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;margin:24px 0 6px}#rt p{margin:0 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}
 textarea{display:block;width:100%;min-height:50vh;font:500 16px/1.5 Barlow,system-ui,sans-serif;color:var(--k);background:#fff;border:2px solid var(--k);border-radius:0;padding:12px;margin-top:6px}
 @media(max-width:700px){.duas{grid-template-columns:minmax(0,1fr)}#abas a{padding-inline:12px}}
+/* final */
+#faixa{background:var(--r);text-align:center;padding:14px 16px 16px;overflow:hidden}
+#faixa h2{font-size:clamp(44px,9vw,104px);line-height:.9;text-transform:uppercase}
+#faixa p{font-weight:700;margin-top:6px}
+#stage.fin{--d:58px}
+.fin .side{min-height:520px;background:radial-gradient(75% 85% at var(--gx) 45%,color-mix(in srgb,var(--g) 78%,#000),color-mix(in srgb,var(--g) 26%,#0d0809) 60%,#0d0809)}
+.fin .side.a{--gx:72%;margin-right:calc(var(--d)*-1);padding-right:calc(var(--d)*2);clip-path:polygon(0 0,100% 0,calc(100% - var(--d)*2) 100%,0 100%)}
+.fin .side.b{--gx:28%;margin-left:calc(var(--d)*-1);padding-left:calc(var(--d)*2);clip-path:polygon(calc(var(--d)*2) 0,100% 0,100% 100%,0 100%)}
+#stage.fin::after{content:"";position:absolute;top:0;bottom:0;left:calc(50% - var(--d) - 5px);width:calc(var(--d)*2 + 10px);background:#fff;clip-path:polygon(calc(100% - 10px) 0,100% 0,10px 100%,0 100%);pointer-events:none}
+.fin .art.pic::after{background:linear-gradient(90deg,#0d0809 19%,#0d080980 34%,transparent 52%)}
+.fin .vs{background:#fff;color:var(--r);font-size:clamp(40px,6vw,76px);padding:6px 26px 10px;z-index:1}
+.fin .ctl .p{background:#fff;color:var(--k);border-color:#fff}
+.fin .hp .cur{border-color:#fff}
+.pip{display:flex;gap:8px;margin-top:8px}.b .pip{flex-direction:row-reverse}
+.pip i{width:44px;height:14px;border:2px solid #fff;transform:skewX(-20deg)}.pip .on{background:#fff}
+#md5{background:#fff;color:var(--k)}
+#md5 ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#md5 li{border-top:6px solid #14101133;padding-top:8px}
+#md5 li p{font:italic 800 24px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;overflow-wrap:anywhere}
+#md5 .du{display:flex;gap:4px;margin:6px 0}#md5 .du .ic{width:min(56px,48%)}
+#md5 .du .per{filter:grayscale(1);opacity:.45}
+#md5 .ja{border-color:var(--k)}#md5 .ag{border-color:var(--r)}#md5 .ag p{color:var(--r)}#md5 .nao{opacity:.5}
+/* encerrar */
+#enc .cx{padding:20px}#enc label{display:flex;gap:12px;align-items:center;min-height:52px;border-top:1px solid #ffffff2e;cursor:pointer;font-size:18px}
+#enc input{width:24px;height:24px;flex:none;accent-color:var(--r)}#enc .mini{display:flex;gap:3px;margin-left:auto}#enc .mini .ic{width:34px;font-size:14px}
+#enc .opt{margin-top:18px;gap:10px}
+/* vitória */
+#win{width:100vw;height:100dvh;max-height:none;margin:0;overflow:hidden auto;background:var(--c);color:var(--t)}
+#win .art{left:46%}#win .art img{width:100%;right:0}#win .art.pic::after{background:linear-gradient(90deg,var(--c),transparent 40%)}
+#wx{position:relative;min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:32px max(20px,6vw)}
+#wx>*{max-width:min(640px,100%)}
+#wx>#wt{font:italic 800 clamp(76px,14vw,230px)/.82 "Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase;background:var(--k);color:#fff;padding:.08em .22em .12em max(20px,6vw);margin-left:calc(max(20px,6vw)*-1);max-width:none;transform:skewX(-10deg);transform-origin:0 100%}
+#wn{font:italic 800 clamp(48px,9vw,128px)/.95 "Barlow Condensed","Arial Narrow",sans-serif;margin-top:20px;overflow-wrap:anywhere}
+#wc{font:italic 800 clamp(24px,3vw,38px)/1.1 "Barlow Condensed","Arial Narrow",sans-serif}
+#wr{font-weight:700;font-size:18px;margin-top:14px}
+#wi{display:flex;gap:8px;margin-top:14px}#wi .ic{width:68px;outline:3px solid var(--t)}
+#wx .ctl{flex-wrap:wrap;margin-top:24px}#wx .ctl button{background:var(--k);color:#fff;border-color:var(--k)}
+#cf{position:absolute;inset:0 0 0 50%;overflow:hidden;pointer-events:none}
+#cf i{position:absolute;top:-40px;width:12px;height:26px;transform:skewX(-20deg);animation:cai linear infinite}
+@keyframes cai{to{transform:translateY(calc(100dvh + 80px)) skewX(-20deg) rotate(300deg)}}
+@keyframes corta{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 -10% 0 0)}}
+@keyframes chega{from{transform:translateX(18%);opacity:0}}
+#wt{animation:corta .45s cubic-bezier(.2,.8,.2,1) both}#win .art{animation:chega .6s cubic-bezier(.2,.8,.2,1)}
+@media(max-width:700px){#stage.fin{--d:20px}.fin .side{min-height:520px}.fin .side.a{padding-right:26px}.fin .side.b{padding-left:26px}
+.fin .art.pic::after{background:linear-gradient(0deg,#0d0809 14%,#0d080999 40%,transparent 58%)}.pip i{width:28px}.fin .vs{padding:4px 14px 6px}
+#md5 li p{font-size:18px}#md5 .du{flex-direction:column}#md5 .du .ic{width:100%}
+#win .art{left:0;bottom:38%}#cf{left:0;bottom:46%}#win .art.pic::after{background:linear-gradient(0deg,var(--c) 4%,transparent 45%)}#wx{justify-content:flex-end;padding-bottom:28px}}
+@media(prefers-reduced-motion:reduce){#wt,#win .art{animation:none}#cf{display:none}}
 </style></head><body>
 <header><div class="in"><h1>Campeonato de Guilty Gear Strive</h1><p id="prog">Carregando os placares…</p></div></header>
 <nav id="abas" aria-label="Partes do site"><div class="in"><a href="#ver-placar">Placar</a><a href="#ver-participar">Participar</a><a href="#ver-regras">Regras</a></div></nav>
@@ -141,9 +189,11 @@ textarea{display:block;width:100%;min-height:50vh;font:500 16px/1.5 Barlow,syste
 <p id="why" role="alert"></p>
 <div class="opt" style="margin-top:14px"><button id="go">Sortear e começar</button><button id="back" hidden>Voltar ao campeonato atual</button></div></div></section>
 <div id="game" hidden>
+<div id="faixa" hidden><h2>Grande final</h2><p>Melhor de 5: quem vencer 3 games leva o campeonato</p></div>
 <section id="stage" aria-label="Partida em destaque">
 <div class="side a" id="A"></div><div class="side b" id="B"></div><div class="vs">VS</div></section>
-<section id="bar"><div class="in"><div><h2 id="lab"></h2><p id="sub"></p><p id="log"></p></div><div class="ctl" style="margin:0;flex-wrap:wrap"><button id="undo">Desfazer último game</button><button id="next">Ir para a partida atual</button></div></div></section>
+<section id="md5" aria-label="Games da final" hidden><div class="in"><ol></ol></div></section>
+<section id="bar"><div class="in"><div><h2 id="lab"></h2><p id="sub"></p><p id="log"></p></div><div class="ctl" style="margin:0;flex-wrap:wrap"><button id="undo">Desfazer último game</button><button id="next">Ir para a partida atual</button><button id="verw" hidden>Ver tela de vitória</button><button id="fecha">Encerrar campeonato</button></div></div></section>
 <section id="cls"><div class="in"><h2>Classificação</h2>
 <table><thead><tr><th>Pos.</th><th>Jogador</th><th>V</th><th>D</th><th>Saldo</th></tr></thead><tbody id="tb"></tbody></table>
 <p class="note">Cada partida é melhor de 3 e vale 1 vitória. Quem já usou um personagem não repete na mesma partida. Desempate: saldo de games, confronto direto e partida extra. Os dois primeiros fazem a final em melhor de 5, e nela pode repetir personagem.</p></div></section>
@@ -158,6 +208,9 @@ textarea{display:block;width:100%;min-height:50vh;font:500 16px/1.5 Barlow,syste
 <footer><div class="in"><p>Artes oficiais de Guilty Gear -Strive-, © ARC SYSTEM WORKS.</p><button id="org">Sou o organizador</button></div></footer>
 <dialog id="ent" aria-labelledby="et" style="width:min(420px,100vw - 24px)"><form id="ef2" style="padding:20px"><h2 id="et">Marcar os placares</h2><label style="margin-top:14px">Senha do organizador<input type="password" id="sen" autocomplete="current-password"></label><p id="em" role="alert" style="min-height:1.5em;margin:8px 0"></p><div class="ctl" style="margin:0"><button class="p" type="submit" style="background:var(--r)">Entrar</button><button type="button" id="ex">Cancelar</button></div></form></dialog>
 <dialog id="dlg" aria-labelledby="dt"><div id="dh"><h2 id="dt"></h2><button id="dx">Fechar</button></div><div id="gr"></div></dialog>
+<dialog id="enc" aria-labelledby="nt" style="width:min(520px,100vw - 24px)"><div class="cx"><h2 id="nt">Encerrar campeonato?</h2><p style="margin:10px 0 16px">Marque quem saiu. Quem fica continua com o mesmo nome e os mesmos personagens, e o próximo campeonato começa do zero, com outro sorteio.</p><div id="nl"></div><p id="nm" role="status" style="font-weight:700;margin-top:14px"></p>
+<div class="opt"><button id="nr" style="background:var(--r);border-color:var(--r)">Encerrar e sortear de novo</button><button id="ns">Só encerrar</button><button id="nx">Cancelar</button></div></div></dialog>
+<dialog id="win" aria-labelledby="wt wn wc"><div class="art" aria-hidden="true"></div><div id="cf" aria-hidden="true"></div><div id="wx"><div id="wt">Vitória!</div><div id="wn"></div><p id="wc">venceu o campeonato</p><p id="wr"></p><div id="wi"></div><div class="ctl"><button id="wv">Ver placar</button><button id="wu">Desfazer último game</button><button id="wz">Novo campeonato</button></div></div></dialog>
 <script>window.placarQuadro=new Promise(r=>window.placarPronto=r)</script>
 <script>
 {
@@ -284,7 +337,8 @@ $('go').onclick=()=>{const R=roster().filter(e=>!vazio(e)),names=R.map(e=>e.n.to
  const no=R.find(e=>!e.n),dup=R.find((e,i)=>names.indexOf(e.n.toLowerCase())!==i),few=R.filter(e=>e.c.some(c=>!c));
  const w=R.length<2?'Precisa de pelo menos 2 jogadores.':no?'Falta o nome de um jogador.':dup?`Tem dois jogadores com o nome ${dup.n}.`:few.length?`Faltam personagens para ${few.map(e=>e.n).join(', ')}. Cada um precisa de 3.`:'';
  $('why').textContent=w;if(w)return;
- sel=null;editing=false;save('opt',{...X.entry.opt,aberta:false},'entry');save('atual',{id:'c'+uid(),turns:turns(),players:R.map(({id,n,c})=>({id,n,c})),sched:draw_(R.map(e=>e.id),turns()).map(m=>m.join(' '))},'camp');scrollTo(0,0)};
+ sel=null;editing=false;save('opt',{...X.entry.opt,aberta:false},'entry');comeca(R.map(({id,n,c})=>({id,n,c})),turns());scrollTo(0,0)};
+function comeca(players,turns){save('atual',{id:'c'+uid(),turns,players,sched:draw_(players.map(p=>p.id),turns).map(m=>m.join(' '))},'camp')}
 $('back').onclick=()=>{editing=false;$('why').textContent='';draw()};
 $('novo').onclick=()=>{editing=true;$('why').textContent='';draw();scrollTo(0,0)};
 
@@ -333,7 +387,7 @@ const aba=()=>({'#ver-participar':'tP','#ver-regras':'tR'})[location.hash]||'tC'
 addEventListener('hashchange',()=>{$('pm').textContent='';draw();scrollTo(0,0)});
 
 /* ---- placar ---- */
-for(const s of['A','B']){$(s).innerHTML=`<div class="art" aria-hidden="true"></div><div class="who"></div><p></p><div class="hp"></div><div class="big" aria-live="polite"></div><div class="ctl"><button class="p" id="mais${s}">+1 game</button></div>`;$('mais'+s).onclick=()=>add(s)}
+for(const s of['A','B']){$(s).innerHTML=`<div class="art" aria-hidden="true"></div><div class="who"></div><p></p><div class="hp"></div><div class="big" aria-live="polite"></div><div class="pip" aria-hidden="true"><i></i><i></i><i></i></div><div class="ctl"><button class="p" id="mais${s}">+1 game</button></div>`;$('mais'+s).onclick=()=>add(s)}
 let rows={},built='';
 function build(){const k=G.id+'|'+G.M.length;if(built===k)return;built=k;rows={};
  for(const i of['ida','volta'])$(i).replaceChildren();$('fin').querySelector('button')?.remove();
@@ -358,7 +412,7 @@ function draw(){
  if(setup)drawSetup(edit);
  const v=ready&&!setup?drawGame(edit):null;
  if(!ready||setup)$('prog').textContent=!ready?(err?'':'Carregando os placares…'):aberta()?'Inscrições abertas':'Inscrições fechadas';
- drawEd();
+ drawWin(v,edit);drawEd();
  const tie=v?.tie;
  $('msg').hidden=!(err||late||tie);
  $('org').textContent=can?'Sair do modo organizador':'Sou o organizador';$('org').hidden=!ready;
@@ -366,11 +420,12 @@ function draw(){
  $('pick').replaceChildren(...(tie&&edit&&!err?tie.map(p=>{const b=el('button','',G.P[p].n);b.onclick=()=>save(G.xid,{order:[...arr(X.matches[G.xid]?.order).filter(q=>q!==p),p]});return b}):[]))}
 function drawGame(edit){
  build();const v=view(),m=shown(v),w=won(m),champ=v.F.a&&won(v.F),g=games(m),P=G.P,H={[m.a]:hand(m,m.a),[m.b]:hand(m,m.b)};
- $('prog').textContent=champ?`${P[champ].n} é o campeão`:`${G.M.filter(won).length} de ${G.M.length} partidas jogadas`;
+ $('prog').textContent=champ?`${P[champ].n} venceu o campeonato`:`${G.M.filter(won).length} de ${G.M.length} partidas jogadas`;
  const ca=ch(P[m.a].c[H[m.a].cur]);
- for(const[s,p]of[['A',m.a],['B',m.b]]){const e=$(s),h=H[p],q=ch(P[p].c[h.cur]),[art,who,nm,hp,big]=e.children;
+ for(const[s,p]of[['A',m.a],['B',m.b]]){const e=$(s),h=H[p],q=ch(P[p].c[h.cur]),[art,who,nm,hp,big,pip]=e.children;
   if(s==='B'&&q.c===ca.c){q.c='#e9e4da';q.t='#141011'}
-  e.style.setProperty('--c',q.c);e.style.setProperty('--t',q.t);e.dataset.p=p;paint(art,q);
+  e.style.setProperty('--g',q.c);e.style.setProperty('--c',m.fin?'#0d0809':q.c);e.style.setProperty('--t',m.fin?'#fff':q.t);e.dataset.p=p;paint(art,q);
+  pip.hidden=!m.fin;[...pip.children].forEach((x,i)=>x.className=i<sc(m,p)?'on':'');
   who.textContent=P[p].n;nm.textContent=q.p;big.textContent=sc(m,p);e.classList.toggle('lost',!!w&&w!==p);
   hp.hidden=P[p].c.length<2;
   while(hp.children.length>P[p].c.length)hp.lastChild.remove();
@@ -381,10 +436,11 @@ function drawGame(edit){
    b.ariaLabel=`${P[p].n}: ${k.p}`+(m.to===2&&played.length?', já usado nesta partida':i===h.cur?', no game atual':', usar neste game');b.ariaPressed=String(i===h.cur&&!w);
    b.onclick=()=>{sel=m.id;save(m.id,{g:games(m),p:{...X.matches[m.id]?.p,[p]:i}})}});
   e.lastElementChild.hidden=!edit||!!w;$('mais'+s).ariaLabel='Mais 1 game para '+P[p].n}
- $('lab').textContent=w?(m.fin?`Campeão: ${P[w].n}`:`${P[w].n} venceu`):m.fin?'Final':m===v.cur?'Partida atual':'Partida '+m.k;
+ $('lab').textContent=w?(m.fin?`${P[w].n} venceu o campeonato`:`${P[w].n} venceu`):m.fin?'Grande final':m===v.cur?'Partida atual':'Partida '+m.k;
  $('sub').textContent=(m.fin?'Melhor de 5':`Partida ${m.k} de ${G.M.length}${G.turns===1?'':m.k<=G.M.length/2?', ida':', volta'}, melhor de 3`)+(w?'':`. Game ${g.length+1}${edit&&P[m.a].c.length>1?': toque nos retratos para escolher quem luta.':''}`);
- $('log').textContent=G.old?'':g.map((x,i)=>`${i+1}. ${P[m.a].c[x.u[m.a]]} x ${P[m.b].c[x.u[m.b]]}: ${P[x.w].n}`).join('  |  ');
- $('undo').hidden=!edit||!g.length;$('novo').hidden=!edit;
+ $('faixa').hidden=$('md5').hidden=!m.fin;$('stage').classList.toggle('fin',!!m.fin);if(m.fin)drawMd5(m,g,w);
+ $('log').textContent=G.old||m.fin?'':g.map((x,i)=>`${i+1}. ${P[m.a].c[x.u[m.a]]} x ${P[m.b].c[x.u[m.b]]}: ${P[x.w].n}`).join('  |  ');
+ $('undo').hidden=!edit||!g.length;$('novo').hidden=!edit||!champ;$('fecha').hidden=!edit||!!champ;$('verw').hidden=!champ;
  $('next').hidden=m===v.cur;$('next').textContent=v.cur.fin?'Ir para a final':w?'Próxima partida':'Ir para a partida atual';
  const any=G.M.some(won);
  $('tb').replaceChildren(...v.L.map((t,i)=>{const r=el('tr',i<2&&any?'top':''),a=el('td'),n=el('td'),k=el('span','mini');a.append(el('i','',i+1));k.append(...P[t.id].c.map(mkIcon));n.append(el('span','n',P[t.id].n),k);
@@ -394,6 +450,37 @@ function drawGame(edit){
   c[1].textContent=x.a?P[x.a].n:'1º lugar';c[3].textContent=x.b?P[x.b].n:'2º lugar';c[2].textContent=n?`${sc(x,x.a)} x ${sc(x,x.b)}`:'x';
   c[1].className=y?(y===x.a?'win':'los'):'';c[3].className=y?(y===x.b?'win':'los'):''}
  return v}
+// os 5 games da final, um quadro para cada
+function drawMd5(m,g,w){$('md5').querySelector('ol').replaceChildren(...[0,1,2,3,4].map(i=>{const x=g[i],now=!w&&i===g.length,l=el('li',x?'ja':now?'ag':w?'nao':'');l.append(el('span','',`Game ${i+1}`));
+ if(x){const d=el('div','du');for(const p of[m.a,m.b]){const k=mkIcon(G.P[p].c[x.u[p]]);k.title=G.P[p].c[x.u[p]]||'';if(p!==x.w)k.classList.add('per');d.append(k)}l.append(d)}
+ l.append(el('p','',x?G.P[x.w].n:now?'Agora':w?'Não precisou':i>2?'Se precisar':'A seguir'));return l}))}
+
+/* ---- vitória ---- */
+let visto='';try{visto=localStorage.getItem('placar-visto')||''}catch{}
+function drawWin(v,edit){const F=v?.F,p=F?.a&&won(F),W=$('win');if(!p||aba()!=='tC'){if(W.open)W.close();if(v&&!p&&visto.startsWith(G.id+':'))visto='';return}
+ const P=G.P[p],o=p===F.a?F.b:F.a,q=ch(P.c[games(F).at(-1).u[p]]??P.c[0]),t=v.L.find(x=>x.id===p),k=G.id+':'+p;
+ W.style.setProperty('--c',q.c);W.style.setProperty('--t',q.t);$('wn').textContent=P.n;
+ $('wr').textContent=`Final: ${sc(F,p)} x ${sc(F,o)} contra ${G.P[o].n}. Na classificação: ${t.v} ${t.v===1?'vitória':'vitórias'} e ${t.d} ${t.d===1?'derrota':'derrotas'}.`;
+ $('wi').replaceChildren(...P.c.map(c=>{const i=mkIcon(c);i.title=c;return i}));$('wu').hidden=$('wz').hidden=!edit;
+ if(visto!==k&&!document.querySelector('dialog[open]')){visto=k;try{localStorage.setItem('placar-visto',k)}catch{}abreWin()}
+ if(W.open)paint(W.firstElementChild,q)}
+function abreWin(){const c=['#fff','#141011','#c4091d'];$('cf').replaceChildren(...Array.from({length:36},(_,i)=>{const e=el('i');e.style.cssText=`left:${Math.random()*100}%;background:${c[i%3]};animation-duration:${3+Math.random()*3}s;animation-delay:${-Math.random()*6}s`;return e}));
+ $('win').showModal();$('win').scrollTop=0}
+$('verw').onclick=()=>{abreWin();draw()};
+$('wv').onclick=()=>$('win').close();
+$('wu').onclick=()=>{$('win').close();sel=G.fid;$('undo').onclick()};
+$('wz').onclick=()=>{$('win').close();$('novo').onclick()};
+
+/* ---- encerrar no meio ---- */
+const sairam=()=>[...$('nl').querySelectorAll('input:checked')].map(i=>i.value);
+function contaEnc(){const n=G.players.length-sairam().length;$('nr').disabled=n<2;$('nm').textContent=`Os placares deste campeonato (${G.M.filter(won).length} de ${G.M.length} partidas jogadas) vão se perder.`+(n<2?' Para sortear de novo, precisam ficar pelo menos 2 jogadores.':` O próximo terá ${n} jogadores.`)}
+$('fecha').onclick=()=>{$('nl').replaceChildren(...G.players.map(p=>{const l=el('label'),i=el('input'),m=el('span','mini');i.type='checkbox';i.value=p.id;i.onchange=contaEnc;m.append(...p.c.map(mkIcon));l.append(i,el('span','',p.n+' saiu'),m);return l}));contaEnc();$('enc').showModal()};
+$('nx').onclick=()=>$('enc').close();
+function encerra(denovo){const fora=sairam(),fica=G.players.filter(p=>!fora.includes(p.id)),t=G.turns;$('enc').close();sel=null;editing=false;
+ const k0=1+Math.max(0,...saved().map(e=>e.k));for(const i of fora)if(X.entry[i])save(i,null,'entry');
+ fica.forEach(({id,n,c},i)=>{const e=X.entry[id];if(!e||e.n!==n||JSON.stringify(e.c)!==JSON.stringify(c))save(id,{n,c,k:e?+e.k||0:k0+i},'entry')});
+ if(denovo)comeca(fica.map(({id,n,c})=>({id,n,c})),t);else save('atual',null,'camp');scrollTo(0,0)}
+$('nr').onclick=()=>encerra(true);$('ns').onclick=()=>encerra(false);
 function add(s){const m=shown(view()),w=s==='A'?m.a:m.b;if(won(m))return;sel=m.id;save(m.id,{g:[...games(m),{w,u:{[m.a]:hand(m,m.a).cur,[m.b]:hand(m,m.b).cur}}]})}
 $('undo').onclick=()=>{const m=shown(view()),g=games(m),l=g.pop();if(!l)return;sel=m.id;save(m.id,{g,p:l.u})};
 $('next').onclick=()=>{sel=null;draw()};
