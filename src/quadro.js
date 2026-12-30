@@ -36,6 +36,25 @@ export function criarQuadro(client,{guardar=globalThis.localStorage,visivel=()=>
     senha=s;try{guardar?.setItem('placar-senha',s);}catch{}
     avisar(true);return true;
   }
+  // Inscrição do participante: a chave fica só neste aparelho; o código público sai dela.
+  function minhaChave(){
+    let k='';try{k=guardar?.getItem('placar-chave')||'';}catch{}
+    if(!k){k=crypto.randomUUID()+crypto.randomUUID();try{guardar?.setItem('placar-chave',k);}catch{}}
+    return k;
+  }
+  async function meuCodigo(){
+    const h=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(minhaChave())));
+    return 'p'+Array.from(h,b=>b.toString(16).padStart(2,'0')).join('').slice(0,24);
+  }
+  async function participante(nome,args){
+    versao++;
+    const {error}=await client.rpc(nome,{chave:minhaChave(),...args});
+    versao++;
+    if(error)throw erro(error.code==='P0001'?error.message:error.code==='PGRST202'?'As inscrições pelo site ainda não foram ligadas. Avise o organizador.':'Não deu para enviar agora. Tente de novo.',error.code);
+    await ler();
+  }
+  const inscrever=(nome,bonecos)=>participante('placar_inscrever',{nome,bonecos});
+  const desistir=()=>participante('placar_desistir',{});
   function sair(){senha='';try{guardar?.removeItem('placar-senha');}catch{}avisar(false);}
   const db={
     doc:p=>{const [c,id]=p.split('/');return{set:v=>gravar(c,id,v),delete:()=>gravar(c,id,null),get:async()=>{await ler();return{exists:id in docs[c],data:()=>docs[c][id]};}};},
@@ -49,5 +68,5 @@ export function criarQuadro(client,{guardar=globalThis.localStorage,visivel=()=>
     // Reserva: se o tempo real cair, continua conferindo de tempos em tempos.
     relogio=setInterval(()=>{if(visivel()&&Date.now()-ultima>=(vivo?lento:rapido))logo();},1000);
   }
-  return {db,ler,entrar,sair,iniciar,parar:()=>{clearInterval(relogio);clearTimeout(timer);},organizador:()=>!!senha,aoMudarAcesso:f=>{avisar=f;}};
+  return {db,ler,meuCodigo,inscrever,desistir,entrar,sair,iniciar,parar:()=>{clearInterval(relogio);clearTimeout(timer);},organizador:()=>!!senha,aoMudarAcesso:f=>{avisar=f;}};
 }

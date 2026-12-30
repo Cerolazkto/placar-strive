@@ -103,13 +103,40 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding-botto
 @media(max-width:700px){.cols{grid-template-columns:minmax(0,1fr)}.side{min-height:480px;padding-top:16px}.ctl .p{padding-inline:12px}.vs{top:46%;font-size:26px;padding:6px 12px}td .mini{display:flex}#edr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hp button{width:44px}.hp{order:1}.side .ctl{order:2}
 .a .art img,.b .art img{width:100%;left:0;right:0}
 .art.pic::after{background:linear-gradient(0deg,var(--c) 12%,color-mix(in srgb,var(--c) 60%,transparent) 34%,transparent 50%)}.side>.art{top:62px}}
+#abas{border-bottom:2px solid var(--r)}#abas .in{display:flex;gap:4px;padding-block:0}
+#abas a{color:#fff;text-decoration:none;font:italic 800 22px/1 "Barlow Condensed","Arial Narrow",sans-serif;padding:13px 16px;min-height:44px}
+#abas a[aria-current]{background:var(--r)}#abas a:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+main a{color:inherit}
+.duas{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px 56px;align-items:start}
+.duas .cd input{font-size:36px}
+.ok{display:flex;gap:12px;align-items:center;margin-top:22px;min-height:44px;cursor:pointer}.ok input{width:24px;height:24px;flex:none;accent-color:var(--r)}
+#env{background:var(--r);border-color:var(--r);font-size:20px;min-height:56px;padding-inline:32px}
+#pm{font-weight:700;margin-top:14px;min-height:1.5em}
+#ins{list-style:none;margin:12px 0 0;padding:0}#ins li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid #ffffff2e}
+#ins .n{font-size:26px;overflow-wrap:anywhere}#ins .mini{display:flex;gap:4px;flex:none}#ins .ic{width:44px;font-size:16px}#ins .eu .n::after{content:" (você)";font-size:18px}
+#rt{max-width:68ch}#rt h3{font:italic 800 26px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;margin:24px 0 6px}#rt p{margin:0 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}
+textarea{display:block;width:100%;min-height:50vh;font:500 16px/1.5 Barlow,system-ui,sans-serif;color:var(--k);background:#fff;border:2px solid var(--k);border-radius:0;padding:12px;margin-top:6px}
+@media(max-width:700px){.duas{grid-template-columns:minmax(0,1fr)}#abas a{padding-inline:12px}}
 </style></head><body>
 <header><div class="in"><h1>Campeonato de Guilty Gear Strive</h1><p id="prog">Carregando os placares…</p></div></header>
+<nav id="abas" aria-label="Partes do site"><div class="in"><a href="#ver-placar">Placar</a><a href="#ver-participar">Participar</a><a href="#ver-regras">Regras</a></div></nav>
 <div id="msg" role="status" hidden><div class="in"><span id="mt"></span><div id="pick"></div></div></div>
 <main>
+<section id="tP" hidden><div class="in duas"><div><h2 id="ph">Entrar no campeonato</h2><p id="pp"></p>
+<div id="form"><div id="meu" style="margin-top:20px"></div>
+<label class="ok"><input type="checkbox" id="li"><span>Li as <a href="#ver-regras">regras do torneio</a></span></label>
+<div class="opt" style="margin-top:14px"><button id="env">Fazer inscrição</button><button id="des" hidden>Cancelar minha inscrição</button></div></div>
+<p id="pm" role="status"></p></div>
+<div><h2 id="ih">Inscritos</h2><ul id="ins"></ul></div></div></section>
+<section id="tR" hidden><div class="in"><h2>Regras do torneio</h2><div id="rt"></div>
+<div class="opt" style="margin-top:20px"><a id="rp" href="#ver-participar">Fazer minha inscrição</a><button id="re" hidden>Editar regras</button></div>
+<div id="rf" hidden><label for="ra">Texto das regras. Comece uma linha com # para virar título.</label><textarea id="ra" maxlength="12000"></textarea>
+<div class="opt" style="margin-top:12px"><button id="rs">Salvar regras</button><button id="rc">Cancelar</button><button id="rd">Voltar ao texto padrão</button></div></div></div></section>
+<div id="tC">
 <section id="setup" hidden><div class="in"><h2 id="q">Quem vai jogar?</h2><p id="how">Cada jogador entra com 3 personagens diferentes, um para cada game da melhor de 3.</p>
 <div id="cards"></div>
-<div class="opt" id="opt1"><button id="more">Adicionar jogador</button><label>Turnos<select id="turn"><option value="2">Ida e volta</option><option value="1">Só ida</option></select></label><p id="cnt"></p></div>
+<div class="opt" id="opt1"><button id="more">Adicionar jogador</button><label>Turnos<select id="turn"><option value="2">Ida e volta</option><option value="1">Só ida</option></select></label><button id="abre"></button><p id="cnt"></p></div>
+<p class="note" id="abm"></p><p id="cta" style="margin-top:18px"><a href="#ver-participar">Entrar no campeonato</a></p>
 <p class="note" id="warn" hidden>Já existe um campeonato em andamento. Ao começar outro, ele sai da tela e os placares dele não voltam.</p>
 <p id="why" role="alert"></p>
 <div class="opt" style="margin-top:14px"><button id="go">Sortear e começar</button><button id="back" hidden>Voltar ao campeonato atual</button></div></div></section>
@@ -126,6 +153,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding-botto
 </div>
 <section id="ed" hidden><div class="in"><details><summary>Trocar a arte de um personagem</summary><p id="imsg" role="status">A imagem nova aparece no placar de todos que usarem esse personagem.</p>
 <div id="edr"><div class="th"><div class="art"></div></div><label>Personagem<select id="ec"></select></label><label class="up"><span>Trocar imagem</span><input type="file" id="ef" accept="image/*"></label><label>Altura da imagem<input type="range" id="ey" min="0" max="100"></label><button id="eo">Voltar à original</button></div></details></div></section>
+</div>
 </main>
 <footer><div class="in"><p>Artes oficiais de Guilty Gear -Strive-, © ARC SYSTEM WORKS.</p><button id="org">Sou o organizador</button></div></footer>
 <dialog id="ent" aria-labelledby="et" style="width:min(420px,100vw - 24px)"><form id="ef2" style="padding:20px"><h2 id="et">Marcar os placares</h2><label style="margin-top:14px">Senha do organizador<input type="password" id="sen" autocomplete="current-password"></label><p id="em" role="alert" style="min-height:1.5em;margin:8px 0"></p><div class="ctl" style="margin:0"><button class="p" type="submit" style="background:var(--r)">Entrar</button><button type="button" id="ex">Cancelar</button></div></form></dialog>
@@ -135,7 +163,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding-botto
 {
 const $=i=>document.getElementById(i);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-const D={v1:['',''],v2:['',''],v3:['',''],v4:['',''],v5:['','']};
+const D={};
 // personagem: cor do lado dele no painel
 const C={'A.B.A':'#7fd0c6','Anji Mito':'#3f7fd6','Asuka R♯':'#b9c4e8','Axl Low':'#1c46c4','Baiken':'#f08bb0','Bedman?':'#a78be0','Bridget':'#6cb8ff','Chipp Zanuff':'#e8e4da','Dizzy':'#8fb6f5','Elphelt Valentine':'#ff8fb8','Faust':'#d9b98a','Giovanna':'#35b36a','Goldlewis Dickinson':'#3a56a8','Happy Chaos':'#ffc91f','I-No':'#e0263c','Jack-O\'':'#ff6a4d','Jam Kuradoberi':'#ff9d3c','Johnny':'#e2b13c','Ky Kiske':'#5aa2f0','Leo Whitefang':'#d8a02a','Lucy':'#ffe03a','May':'#f26a1b','Millia Rage':'#f3d75a','Nagoriyuki':'#8f1f2d','Potemkin':'#6f8f4a','Ragna the Bloodedge':'#b3142a','Ramlethal Valentine':'#e6dcc8','Robo-Ky':'#9fb0bd','Sin Kiske':'#58c06a','Slayer':'#7d4bb0','Sol Badguy':'#d8321f','Testament':'#a63a5c','Unika':'#58d0e8','Venom':'#7a63c9','Zato-1':'#5a4fa8'};
 // imagens que já vêm com a página, por personagem
@@ -212,10 +240,10 @@ function draw_(ids,turns){const p=mix(ids.slice()),one=[];for(let i=0;i<p.length
 
 /* ---- inscrição ---- */
 const DEF=()=>oldP().map((p,k)=>({id:p.id,k,n:p.n,c:[p.c[0],'','']}));
-const saved=()=>Object.entries(X.entry).filter(([i])=>i!=='opt').map(([id,e])=>({id,k:+e.k||0,n:txt(e.n,'',16),c:[0,1,2].map(i=>txt(arr(e.c)[i],'',24))})).sort((a,b)=>a.k-b.k||(a.id<b.id?-1:1));
+const saved=()=>Object.entries(X.entry).filter(([i])=>i!=='opt'&&i!=='regras').map(([id,e])=>({id,k:+e.k||0,n:txt(e.n,'',16),c:[0,1,2].map(i=>txt(arr(e.c)[i],'',24))})).sort((a,b)=>a.k-b.k||(a.id<b.id?-1:1));
 const roster=()=>{const s=saved();return s.length?s:DEF()};
+const vazio=e=>!e.n&&e.c.every(c=>!c),aberta=()=>typeof X.entry.opt?.aberta==='boolean'?X.entry.opt.aberta:!X.camp.atual;
 const turns=()=>X.entry.opt?.turns===1?1:2;
-// a lista sugerida só é gravada quando alguém mexe nela
 function change(f){const s=saved().length>0,a=roster(),b=f(a.map(e=>({...e,c:[...e.c]})));
  for(const e of a)if(!b.some(x=>x.id===e.id)&&s)save(e.id,null,'entry');
  for(const e of b){const o=a.find(x=>x.id===e.id);if(!s||!o||JSON.stringify(o)!==JSON.stringify(e))save(e.id,{n:e.n,c:e.c,k:e.k},'entry')}
@@ -227,37 +255,82 @@ const mkIcon=n=>{const e=el('span','ic');icon(e,n);return e};
 const cards={};let slot=null;
 function card(id){const r=el('div','cd'),nm=el('div','nm'),l=el('label','','Nome'),i=el('input'),x=el('button','rm','✕'),s=el('div','sl');
  i.type='text';i.maxLength=16;i.id='nome-'+id;i.autocomplete='off';i.placeholder='Quem é?';l.append(i);nm.append(l,x);
- i.onchange=()=>change(a=>{a.find(e=>e.id===id).n=i.value.trim();return a});
+ i.onchange=()=>id==='eu'?mexe(()=>{EU.n=i.value.trim()}):change(a=>{a.find(e=>e.id===id).n=i.value.trim();return a});
  x.onclick=()=>change(a=>a.filter(e=>e.id!==id));
  const b=[0,1,2].map(k=>{const b=el('button');b.append(el('span','ic'),el('span'));b.onclick=()=>open_(id,k);s.append(b);return b});
  r.append(nm,s);return{r,i,x,b}}
 function drawSetup(edit){
- const R=roster().filter(e=>edit||e.n),n=R.length,seen=new Set;$('q').textContent=edit?'Quem vai jogar?':'O campeonato já vai começar';$('how').textContent=edit?'Cada jogador entra com 3 personagens diferentes, um para cada game da melhor de 3.':'Deixe esta página aberta: o placar aparece sozinho quando o organizador começar.';$('opt1').hidden=!edit;
- for(const e of R){seen.add(e.id);const c=cards[e.id]??=card(e.id);if(document.activeElement!==c.i)c.i.value=e.n;
-  c.i.disabled=!edit;c.x.hidden=!edit||n<3;c.x.ariaLabel='Tirar '+(e.n||'jogador');
+ const R=roster().filter(e=>edit||e.n),n=R.length,seen=new Set;$('q').textContent=edit?'Quem vai jogar?':aberta()?'Inscrições abertas':'O campeonato já vai começar';$('how').textContent=edit?'Cada jogador entra com 3 personagens diferentes, um para cada game da melhor de 3.':'Deixe esta página aberta: o placar aparece sozinho quando o organizador começar.';$('opt1').hidden=!edit;
+ const c_=R.filter(e=>!vazio(e)).length;for(const e of R){seen.add(e.id);const c=cards[e.id]??=card(e.id);if(document.activeElement!==c.i)c.i.value=e.n;
+  c.i.disabled=!edit;c.x.hidden=!edit;c.x.ariaLabel='Tirar '+(e.n||'jogador');
   c.b.forEach((b,k)=>{icon(b.children[0],e.c[k]);b.children[1].textContent=e.c[k]||(edit?'Escolher':'');b.className=e.c[k]?'':'no';b.disabled=!edit;b.ariaLabel=`${k+1}º personagem de ${e.n||'jogador'}: ${e.c[k]||'escolher'}`})}
  for(const id in cards)if(!seen.has(id)){cards[id].r.remove();delete cards[id]}
  R.forEach((e,i)=>{const r=cards[e.id].r;if($('cards').children[i]!==r)$('cards').insertBefore(r,$('cards').children[i]||null)});
  const t=turns();if(document.activeElement!==$('turn'))$('turn').value=t;$('turn').disabled=!edit;
- $('cnt').textContent=`${n} jogadores, ${n*(n-1)/2*t} partidas e a final`;
- $('more').hidden=!edit||n>=16;$('go').hidden=!edit;$('back').hidden=!G;$('warn').hidden=!G}
-function open_(id,k){slot={id,k};const e=roster().find(x=>x.id===id);$('dt').textContent=`${k+1}º personagem${e.n?' de '+e.n:''}`;
+ $('cnt').textContent=`${c_} ${c_===1?'jogador':'jogadores'}, ${c_*(c_-1)/2*t} partidas e a final`;$('abre').textContent=aberta()?'Fechar inscrições':'Abrir inscrições';$('abm').hidden=!edit;$('abm').textContent=aberta()?'As inscrições pelo site estão abertas: quem entrar em Participar aparece aqui sozinho. Elas fecham quando você começar.':'As inscrições pelo site estão fechadas. Só você mexe na lista.';$('cta').hidden=edit||!aberta();
+ $('more').hidden=!edit||c_>=16;$('go').hidden=!edit;$('back').hidden=!G;$('warn').hidden=!G}
+function open_(id,k){slot={id,k};const de=()=>id==='eu'?EU:roster().find(x=>x.id===id),e=de();if(!e)return $('dlg').close();$('dt').textContent=`${k+1}º personagem${e.n?' de '+e.n:''}`;
  $('gr').replaceChildren(...Object.keys(C).map(n=>{const b=el('button');b.append(mkIcon(n),el('span','',n));const at=e.c.findIndex(c=>slug(c)===slug(n)&&c);
-  b.disabled=at>=0&&at!==k;if(at===k)b.className='me';b.onclick=()=>{change(a=>{a.find(x=>x.id===id).c[k]=n;return a});
-   const nx=roster().find(x=>x.id===id).c.findIndex(c=>!c);if(nx>=0)open_(id,nx);else $('dlg').close()};return b}));
+  b.disabled=at>=0&&at!==k;if(at===k)b.className='me';b.onclick=()=>{if(id==='eu')mexe(()=>{EU.c[k]=n});else change(a=>{const e=a.find(x=>x.id===id);if(e)e.c[k]=n;return a});
+   const nx=(de()?.c||[]).findIndex(c=>!c);if(nx>=0)open_(id,nx);else $('dlg').close()};return b}));
  if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
 $('dx').onclick=()=>$('dlg').close();
 $('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-$('more').onclick=()=>{const id='j'+uid();change(a=>[...a,{id,n:'',c:['','',''],k:Math.max(...a.map(e=>e.k))+1}]);cards[id].i.focus()};
-$('turn').onchange=()=>save('opt',{turns:+$('turn').value},'entry');
-$('go').onclick=()=>{const R=roster(),names=R.map(e=>e.n.toLowerCase());
+$('more').onclick=()=>{const id='j'+uid();change(a=>[...a,{id,n:'',c:['','',''],k:Math.max(-1,...a.map(e=>e.k))+1}]);cards[id].i.focus()};
+$('turn').onchange=()=>save('opt',{...X.entry.opt,turns:+$('turn').value},'entry');
+$('abre').onclick=()=>save('opt',{...X.entry.opt,aberta:!aberta()},'entry');
+$('go').onclick=()=>{const R=roster().filter(e=>!vazio(e)),names=R.map(e=>e.n.toLowerCase());
  const no=R.find(e=>!e.n),dup=R.find((e,i)=>names.indexOf(e.n.toLowerCase())!==i),few=R.filter(e=>e.c.some(c=>!c));
- const w=no?'Falta o nome de um jogador.':dup?`Tem dois jogadores com o nome ${dup.n}.`:few.length?`Faltam personagens para ${few.map(e=>e.n).join(', ')}. Cada um precisa de 3.`:'';
+ const w=R.length<2?'Precisa de pelo menos 2 jogadores.':no?'Falta o nome de um jogador.':dup?`Tem dois jogadores com o nome ${dup.n}.`:few.length?`Faltam personagens para ${few.map(e=>e.n).join(', ')}. Cada um precisa de 3.`:'';
  $('why').textContent=w;if(w)return;
- sel=null;editing=false;save('atual',{id:'c'+uid(),turns:turns(),players:R.map(({id,n,c})=>({id,n,c})),sched:draw_(R.map(e=>e.id),turns()).map(m=>m.join(' '))},'camp');scrollTo(0,0)};
+ sel=null;editing=false;save('opt',{...X.entry.opt,aberta:false},'entry');save('atual',{id:'c'+uid(),turns:turns(),players:R.map(({id,n,c})=>({id,n,c})),sched:draw_(R.map(e=>e.id),turns()).map(m=>m.join(' '))},'camp');scrollTo(0,0)};
 $('back').onclick=()=>{editing=false;$('why').textContent='';draw()};
-$('novo').onclick=()=>{editing=true;draw();scrollTo(0,0)};
+$('novo').onclick=()=>{editing=true;$('why').textContent='';draw();scrollTo(0,0)};
+
+/* ---- participar e regras ---- */
+const REGRAS=`# Formato
+Todos jogam contra todos, em ida e volta. A ordem das partidas é sorteada quando o campeonato começa.
+# Personagens
+Cada jogador se inscreve com 3 personagens diferentes. Depois que o campeonato começa, não dá para trocar.
+Cada partida é melhor de 3, e em cada game você usa um dos seus 3 personagens, sem repetir na mesma partida.
+Dois jogadores podem ter o mesmo personagem.
+# Pontos e desempate
+Cada partida vale 1 vitória. Se empatar na classificação, vale o saldo de games, depois o confronto direto e, por último, uma partida extra.
+# Final
+Os dois primeiros da classificação fazem a final em melhor de 5. Só nela pode repetir personagem.`;
+let EU={n:'',c:['','','']},meu='',mudei=false,mandando=false;
+try{const e=JSON.parse(localStorage.getItem('placar-rascunho'));if(e)EU={n:txt(e.n,'',16),c:[0,1,2].map(i=>txt(arr(e.c)[i],'',24))}}catch{}
+const inscrito=()=>saved().find(e=>e.id===meu);
+function mexe(f){f();mudei=true;$('pm').textContent='';try{localStorage.setItem('placar-rascunho',JSON.stringify(EU))}catch{}draw()}
+const eu=card('eu');eu.i.oninput=()=>{const v=eu.i.value.trim();if(v!==EU.n)mexe(()=>{EU.n=v})};eu.x.remove();$('meu').append(eu.r);
+function drawPart(){
+ const on=aberta(),I=inscrito(),L=saved().filter(e=>e.n);
+ if(I&&!mudei)EU={n:I.n,c:[...I.c]};
+ $('ph').textContent=I?'Sua inscrição está feita':on?'Entrar no campeonato':'Inscrições fechadas';
+ $('pp').textContent=!on?(I?'As inscrições fecharam. Para mudar algo, fale com o organizador.':'Fale com o organizador se você ainda quer entrar.'):I?'Dá para mudar o nome e os personagens até o campeonato começar, neste mesmo aparelho.':'Coloque seu nome e escolha 3 personagens diferentes.';
+ $('form').hidden=!on;if(document.activeElement!==eu.i)eu.i.value=EU.n;
+ eu.b.forEach((b,k)=>{icon(b.children[0],EU.c[k]);b.children[1].textContent=EU.c[k]||'Escolher';b.className=EU.c[k]?'':'no';b.ariaLabel=`Seu ${k+1}º personagem: ${EU.c[k]||'escolher'}`});
+ $('li').closest('label').hidden=!!I;$('env').textContent=mandando?'Enviando…':I?'Salvar mudanças':'Fazer inscrição';$('env').disabled=mandando||!!I&&!mudei;$('des').hidden=!I;$('des').disabled=mandando;
+ $('ih').textContent=L.length?`Inscritos (${L.length})`:'Ninguém se inscreveu ainda';
+ $('ins').replaceChildren(...L.map(e=>{const l=el('li',e.id===meu?'eu':''),m=el('span','mini');m.append(...e.c.filter(Boolean).map(c=>{const i=mkIcon(c);i.title=c;return i}));l.append(el('span','n',e.n),m);return l}))}
+async function manda(f,ok){if(mandando)return;mandando=true;$('pm').textContent='';draw();
+ try{await f(await window.placarQuadro);mudei=false;$('pm').textContent=ok}catch(e){$('pm').textContent=e.message}
+ mandando=false;draw()}
+$('env').onclick=()=>{const w=!EU.n?'Falta o seu nome.':EU.c.some(c=>!c)?'Faltam personagens. Escolha 3.':!inscrito()&&!$('li').checked?'Leia as regras e marque a caixinha.':'';
+ $('pm').textContent=w;if(!w)manda(q=>q.inscrever(EU.n,EU.c),inscrito()?'Mudanças salvas.':'Inscrição feita. Boa sorte!')};
+$('des').onclick=()=>{const b=$('des');if(b.dataset.c){delete b.dataset.c;b.textContent='Cancelar minha inscrição';manda(q=>q.desistir(),'Inscrição cancelada.')}
+ else{b.dataset.c=1;b.textContent='Toque de novo para cancelar';setTimeout(()=>{delete b.dataset.c;b.textContent='Cancelar minha inscrição'},4000)}};
+let editR=false;
+function drawRegras(edit){const t=txt(X.entry.regras?.t,REGRAS,12000);
+ if($('rt').dataset.t!==t){$('rt').dataset.t=t;$('rt').replaceChildren(...t.split('\n').filter(l=>l.trim()).map(l=>l.startsWith('#')?el('h3','',l.replace(/^#+\s*/,'')):el('p','',l)))}
+ if(!edit)editR=false;$('rt').hidden=editR;$('rf').hidden=!editR;$('re').hidden=!edit||editR;$('rp').hidden=editR||!aberta()}
+$('re').onclick=()=>{editR=true;$('ra').value=$('rt').dataset.t;draw();$('ra').focus()};
+$('rc').onclick=()=>{editR=false;draw()};
+$('rs').onclick=()=>{editR=false;const t=$('ra').value.trim();save('regras',t?{t}:null,'entry')};
+$('rd').onclick=()=>{$('ra').value=REGRAS};
+const aba=()=>({'#ver-participar':'tP','#ver-regras':'tR'})[location.hash]||'tC';
+addEventListener('hashchange',()=>{$('pm').textContent='';draw();scrollTo(0,0)});
 
 /* ---- placar ---- */
 for(const s of['A','B']){$(s).innerHTML=`<div class="art" aria-hidden="true"></div><div class="who"></div><p></p><div class="hp"></div><div class="big" aria-live="polite"></div><div class="ctl"><button class="p" id="mais${s}">+1 game</button></div>`;$('mais'+s).onclick=()=>add(s)}
@@ -277,11 +350,14 @@ function paint(box,q){const k=q.src||q.p;if(box.dataset.k!==k){box.dataset.k=k;b
   if(q.src){const i=new Image();i.alt='';i.onerror=word;i.onload=()=>aim(box);i.src=q.src;box.replaceChildren(i);ro.observe(box)}else word()}
  box.dataset.y=q.y;aim(box)}
 function draw(){
+ const tab=aba();for(const t of['tP','tR','tC'])$(t).hidden=t!==tab||t!=='tC'&&!ready;
+ [...document.querySelectorAll('#abas a')].forEach((a,i)=>{const on=['tC','tP','tR'][i]===tab;if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(ready){drawPart();drawRegras(can)}
  camp();const edit=ready&&can,setup=ready&&(!G||editing&&can);
  $('setup').hidden=!setup;$('game').hidden=!ready||setup;$('ed').hidden=!edit||!canImg;
  if(setup)drawSetup(edit);
  const v=ready&&!setup?drawGame(edit):null;
- if(!ready||setup)$('prog').textContent=!ready?(err?'':'Carregando os placares…'):'Inscrições abertas';
+ if(!ready||setup)$('prog').textContent=!ready?(err?'':'Carregando os placares…'):aberta()?'Inscrições abertas':'Inscrições fechadas';
  drawEd();
  const tie=v?.tie;
  $('msg').hidden=!(err||late||tie);
@@ -363,10 +439,10 @@ draw();
  const off=x=>{clearTimeout(t);late=false;err=x;can=false;draw()};
  const quadro=await window.placarQuadro;db=quadro?.db??null;
  if(!db)return off('O placar ainda não foi ligado ao banco de dados.');
- can=quadro.organizador();quadro.aoMudarAcesso(v=>{can=v;if(v)err='';else editing=false;draw()});
+ meu=await quadro.meuCodigo();can=quadro.organizador();quadro.aoMudarAcesso(v=>{can=v;if(v)err='';else editing=false;draw()});
  const drop=()=>off('O placar ainda não foi preparado no banco de dados. Falta rodar o arquivo placar.sql no Supabase.');
  for(const c in X)db.collection(c).onSnapshot(q=>{take(c,q);if(!q.metadata.fromCache){got[c]=true;if(!ready&&Object.keys(X).every(k=>got[k])){ready=true;late=false;clearTimeout(t)}}draw()},drop);
 })();
 }
 </script>
-<script type="module" src="./app.js"></script></body></html>
+<script type="module" src="./app.js?v=2"></script></body></html>

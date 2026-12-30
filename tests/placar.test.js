@@ -39,3 +39,13 @@ test('placar: a senha fica guardada no aparelho e some ao sair',async()=>{
   const b=banco(),g=memoria();await criarQuadro(b,{guardar:g}).entrar('certa123');
   const q=criarQuadro(b,{guardar:g});assert.equal(q.organizador(),true);q.sair();assert.equal(criarQuadro(b,{guardar:g}).organizador(),false);
 });
+test('inscrição: usa sempre a mesma chave do aparelho e mostra o erro do banco',async()=>{
+  const b=banco(),chaves=[];let erro=null;const rpc=b.rpc;
+  b.rpc=async(n,a)=>{if(n==='placar_conferir'||n==='placar_salvar')return rpc(n,a);chaves.push(a.chave);return{error:erro};};
+  const g=memoria(),q=criarQuadro(b,{guardar:g});
+  await q.inscrever('Ana',['A','B','C']);await criarQuadro(b,{guardar:g}).desistir();
+  assert.equal(chaves[0],chaves[1]);assert.ok(chaves[0].length>=32);
+  assert.match(await q.meuCodigo(),/^p[0-9a-f]{24}$/);
+  erro={code:'P0001',message:'As inscrições estão fechadas.'};await assert.rejects(q.inscrever('Ana',[]),/fechadas/);
+  erro={code:'PGRST202',message:'x'};await assert.rejects(q.inscrever('Ana',[]),/ainda não foram ligadas/);
+});
