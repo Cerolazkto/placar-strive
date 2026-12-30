@@ -1,0 +1,14 @@
+{
+  "name": "placar-strive",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --format=esm --target=es2022 --outfile=app.js",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "esbuild": "^0.25.0"
+  }
+}
