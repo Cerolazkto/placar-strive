@@ -22,3 +22,5 @@ Na aba **Participar**, cada pessoa põe o nome e 3 personagens. A inscrição fi
 `index.html` é a tela e `src/` é a ligação com o banco. Mudou algo em `src/`, rode `npm install && npm run build` para refazer o `app.js`. Testes: `npm test`. O endereço do Supabase fica em `src/config.js`.
 
 Artes oficiais de Guilty Gear -Strive-, © ARC SYSTEM WORKS.
+
+Se alguém sair no meio, o organizador usa **Encerrar campeonato**: marca quem saiu e sorteia de novo com quem ficou. Os placares do campeonato encerrado saem da tela. A final tem visual próprio, e quem vence ganha uma tela de vitória que aparece para todos que estiverem no placar.
